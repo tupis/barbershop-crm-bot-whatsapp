@@ -12,6 +12,8 @@ import { User } from '../database/entities/user.entity';
 
 import { Company } from '../database/entities/company.entity';
 import { WhatsappApiController } from './whatsapp-api.controller';
+import { WhatsappSessionController } from './whatsapp-session.controller';
+import { WhatsappSessionService } from './whatsapp-session.service';
 
 @Module({
   imports: [
@@ -25,8 +27,12 @@ import { WhatsappApiController } from './whatsapp-api.controller';
       // Company,
     ]),
   ],
-  providers: [WhatsappService, BookingService],
-  controllers: [WhatsappController, WhatsappApiController],
+  providers: [WhatsappService, BookingService, WhatsappSessionService],
+  controllers: [
+    WhatsappController,
+    WhatsappApiController,
+    WhatsappSessionController,
+  ],
   exports: [WhatsappService],
 })
 export class WhatsappModule {}
